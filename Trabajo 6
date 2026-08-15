@@ -1,0 +1,143 @@
+#1) Hacer un programa que gestiones datos para una escuela.
+#El programa tiene que ser capaz de:
+#a) Llevar un registro de todos los datos de alumnos de la escuela (Nombre,
+#Apellido, fecha de nacimiento, DNI, Nombre de Tutor, registro de todas las
+#notas, cantidad de faltas, cantidad de amonestaciones recibidas.
+#b) Mostrar los datos de cada alumno
+#c) Modificar los datos de los alumnos
+#d) Agregar alumnos
+#e) Expulsar alumnos
+from datetime import date
+
+Alumnos = []
+accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+
+while accion != "*":
+   if accion == "Agregar":
+        dni = int(input("dame el dni: "))
+        nombre = input("dame tu nombre: ")
+        apellido = input("dame tu apellido: ")
+        Año = int(input("Años (ejem 2016): "))
+        Mes = int(input("Mes (ejem 1-12): "))
+        Dia = int(input("Dias (ejem 1-31): ")) 
+        fecha_cumple = date(Año, Mes, Dia) 
+        nombre_tutor = input("dame el nombre del tutor: ")
+        faltas = int(input("faltas: "))
+        amonestaciones = int(input("Amonestaciones: "))
+        
+        notas = []
+        N_notas = int(input("numero de notas: "))
+        for i in range(0, N_notas):
+            Nota = int(input("dame la nota: "))
+            notas.append(Nota)
+
+       
+        alumno_nuevo = {
+            "dni": dni,
+            "nombre": nombre,
+            "apellido": apellido,
+            "nota": notas,
+            "faltas": faltas,
+            "fecha de nacimiento": fecha_cumple,
+            "amonestaciones": amonestaciones,
+            "nombre del tutor": nombre_tutor
+        }
+        
+       
+        Alumnos.append(alumno_nuevo)
+        accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+
+   elif accion == "Mostrar":
+        if len(Alumnos) == 0:
+            print("No hay alumnos registrados todavía")
+            accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+        else:
+            print("\n=== LISTA DE ALUMNOS REGISTRADOS ===")
+            for alu in Alumnos:
+                print(f"DNI: {alu['dni']}")
+                print(f"Nombre completo: {alu['apellido']}, {alu['nombre']}")
+                print(f"Fecha de Nacimiento: {alu['fecha de nacimiento'].strftime('%d/%m/%Y')}")
+                print(f"Notas: {alu['nota']}")
+                print(f"Faltas: {alu['faltas']} | Amonestaciones: {alu['amonestaciones']}")
+                print(f"Tutor: {alu['nombre del tutor']}")
+            accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+   elif accion == "Expulsar":
+        if len(Alumnos) == 0:
+            print("No hay alumnos en la lista para expulsar")
+            accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+        else:
+            dni_buscar = int(input("Ingresá el DNI del alumno que querés modificar : "))
+            alumno_encontrado = None
+            for alu in Alumnos:
+                if alu["dni"] == dni_buscar:
+                    alumno_encontrado = alu
+                    break
+            if alumno_encontrado is not None:    
+             Alumnos.remove(alumno_encontrado)
+            else:
+                 print("No se encontró ningún alumno con ese DNI.")
+            accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+   elif accion == "Modificar":
+        if len(Alumnos) == 0:
+            print("No hay alumnos en la lista para Modificar")
+            accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+        else:
+            dni_buscar = int(input("Ingresá el DNI del alumno que querés modificar : "))
+            alumno_encontrado = None
+            for alu in Alumnos:
+                if alu["dni"] == dni_buscar:
+                    alumno_encontrado = alu
+                    break
+            if alumno_encontrado is not None:
+                modificacion = input("Qué dato deseás modificar?(ejem Nombre,Aperllido...)")
+                if modificacion == "Nombre":
+                    alumno_encontrado["nombre"] = input("Ingresá el nuevo nombre: ")
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                    
+                elif modificacion == "Apellido":
+                    alumno_encontrado["apellido"] = input("Ingresá el nuevo apellido: ")
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                    
+                    
+                elif modificacion == "Fecha de nacimiento":
+                    print("Ingresá la nueva fecha de nacimiento:")
+                    año = int(input("Año (ejem 2016): "))
+                    mes = int(input("Mes (ejem 1-12): "))
+                    dia = int(input("Día (ejem 1-31): "))
+                    alumno_encontrado["fecha de nacimiento"] = date(año, mes, dia)
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                    
+                elif modificacion == "Tutor":
+                    alumno_encontrado["nombre del tutor"] = input("Ingresá el nuevo tutor: ")
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                    
+                elif modificacion == "Faltas":
+                    alumno_encontrado["faltas"] = int(input("Ingresá la nueva cantidad de faltas: "))
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                    
+                elif modificacion == "Amonestaciones":
+                    alumno_encontrado["amonestaciones"] = int(input("Ingresá las nuevas amonestaciones: "))
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                    
+                elif modificacion == "N_notas":
+                    nuevas_notas = []
+                    cantidad = int(input("¿Cuántas notas vas a cargar ahora?: "))
+                    for i in range(cantidad):
+                        nota = int(input("Dame la nota: "))
+                        nuevas_notas.append(nota)
+                    alumno_encontrado["nota"] = nuevas_notas
+                    nota_nueva = int(input("Ingresá la nueva nota para agregar al historial: "))
+                    alumno_encontrado["nota"].append(nota_nueva)
+                    accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+                else:
+                    print("Opción no valida")
+
+            else:
+                print("No se encontró ningún alumno con ese DNI.")
+                accion = input("Agregar, Expulsar, Mostrar, Modificar, para terminar escriba * : ")
+
+
+   else:
+      print("escriba bien")
+      accion = input("Agregar,Expulsar,Mostrar,Mosdificar, para terminar escriba *:")
+
